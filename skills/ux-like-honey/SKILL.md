@@ -25,7 +25,7 @@ Read [`references/audit-rubric.md`](references/audit-rubric.md) first.
 2. Target **8 to 9 out of 10** for every kept page and the overall After score.
 3. If any proposed page scores under 8, rethink it. Cut more, merge pages, or drop steps until it reaches 8 to 9. Never fake a score to hit 8, and never give 10.
 
-**Done when.** Every kept page has an honest Before score, a rethought After score of 8 to 9, a call on every KPI and shortcut, and file paths for every cut.
+**Done when.** Every kept page has an honest Before score, a rethought After score of 8 to 9, a call on every KPI and shortcut, and file paths for every cut and route rename.
 
 ## Step 3. HTML mockup
 
@@ -38,4 +38,4 @@ Read [`references/mockup-spec.md`](references/mockup-spec.md) first.
 
 ## Step 4. Deliver
 
-Show the HTML mockup inline when supported and share the file path. Give a short summary: overall Before to After score, top page cuts, KPI calls, keyboard shortcuts, old code to cut, and shared state rules. Stop and wait for the user.
+Show the HTML mockup inline when supported and share the file path. Give a short summary: overall Before to After score, top page cuts and renames, KPI calls, keyboard shortcuts, old code to cut, and shared state rules. Stop and wait for the user.

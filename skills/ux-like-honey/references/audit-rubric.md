@@ -8,7 +8,8 @@ List every sidebar link, nav item, tab, modal, and settings page.
 
 - Walk real user jobs from start to end. Note duplicates, dead ends, and extra clicks.
 - Cut, merge, or move any page that only exists because a feature shipped alone.
-- Rethink route names, URLs, nav labels, and page titles so every name is clear and short.
+- Rethink sidebar labels, sidebar groups, page titles, breadcrumbs, command menu names, and router paths. Give each page one short, plain name across the router and the UI.
+- List the router file to update and any old URLs that need redirects for every renamed, merged, or cut route.
 - List small things that make no sense: wrong labels, pages missing from search, bad tab order, extra wrappers.
 
 ## 2. Page test, block test, and `/10` score
@@ -80,7 +81,7 @@ Return these six short sections with exact file paths:
 
 1. **Files covered.** Audited routes and source files.
 2. **Before score.** Score out of 10 and main flaws.
-3. **Page and block calls.** `KEEP`, `CUT`, `MERGE`, or `MOVE`, plus After score out of 10.
+3. **Page and block calls.** `KEEP`, `CUT`, `MERGE`, or `MOVE`, plus After score out of 10. For any rename, list Before and After route path, sidebar label, page title, router file, and redirect.
 4. **Small bugs.** Things that make no sense.
 5. **KPI calls.** Every metric verdict on the page.
 6. **Copy, controls, state, shortcuts, and old code.** All hits in those five areas.
