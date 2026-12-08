@@ -1,8 +1,6 @@
 # honeyWise
 
-Agent skills by Honey, packaged as [Agent Skills](https://agentskills.io). Every skill follows the `*-like-honey` name pattern, like `ux-like-honey`, `ui-like-honey`, `report-like-honey`, and `write-like-honey`.
-
-All skills here are manual-only (`disable-model-invocation: true`). Agents never run them on their own; you call them by name when you want them.
+Agent skills by Honey. Every skill is manual-only (`disable-model-invocation: true`), so agents only run them when you call them by name.
 
 ## Skills
 
