@@ -1,16 +1,26 @@
 ---
 name: write-like-honey
-description: Write or tighten text into short, plain, human English using the fewest clear words.
+description: Write or tighten text in plain, human English using the fewest clear words, with guides for copywriting, agent docs, and skills.
 disable-model-invocation: true
 ---
 
 # Write like Honey
 
-Use the fewest plain words that stay clear on the first read. Sound like a sharp person talking to a friend, never a brochure, manual, or bot.
+Use the fewest plain words that read clear on the first pass. Talk like a sharp friend, not a manual or bot.
+
+## Load the matching guide first
+
+Read the guide that fits your task before drafting:
+
+- **Pages, pricing, emails, posts, UI copy:** [`references/copywriting.md`](references/copywriting.md)
+- **`AGENTS.md`, `CLAUDE.md`, prompts, agent docs:** [`references/agent-docs.md`](references/agent-docs.md)
+- **Creating or editing a skill (`SKILL.md`):** [`references/agent-docs.md`](references/agent-docs.md) and [`references/skill-authoring.md`](references/skill-authoring.md)
+
+Chat, Slack, and short replies need only this file.
 
 ## The understandable limit
 
-Cut every word you do not need, then stop right before meaning blurs. If cutting one more word makes a reader pause, re-read, or guess, keep the word.
+Cut every word you don't need, then stop before meaning blurs. If cutting a word makes someone pause or guess, keep it.
 
 - **Too long (bot).** The $200 plan offers 4× the usage of the $100 plan, so it should last 40 minutes.
 - **Just right (Honey).** $200 gives you 4x the usage, should last 40 mins
@@ -18,55 +28,37 @@ Cut every word you do not need, then stop right before meaning blurs. If cutting
 
 ## How to run
 
-1. **Diagnose the input.**
-   - **Blank or slop.** Build from the brief and real facts.
-   - **Real voice.** Keep their angle and words. Fix buried leads, bloat, and AI tells.
-   - **Point edit.** Change only what was asked and leave the rest alone.
-2. **Lock the facts.** Keep every real number, name, and claim. Never invent proof. If a claim needs proof you do not have, flag `[NEED: ...]` and name what evidence unlocks it.
-3. **Draft in spoken English.** Lead with the answer or payoff. Apply the rules below.
-4. **Cut to the understandable limit.** Strip repeated context and filler until removing one more word hurts clarity.
+1. **Check the input.**
+   - **Blank or slop.** Build from real facts.
+   - **Real voice.** Keep their angle and words. Cut bloat and AI tells.
+   - **Point edit.** Touch only what was asked.
+2. **Lock the facts.** Keep every real number, name, and claim. Never make up proof. Missing proof gets `[NEED: ...]` plus what unlocks it.
+3. **Write it how you'd say it.** Lead with the point. Follow the rules below and any guide you loaded.
+4. **Cut to the limit.** Drop repeated context and filler until one more cut hurts clarity.
 
-**Done when.** Every real fact stays, zero AI tells remain, every line is clear on the first read, and cutting another word makes it harder to understand.
+**Done when.** Every fact stays, zero AI tells remain, every line reads clear at a glance, and one more cut blurs the meaning.
 
 ## Core voice rules
 
-- **Fewest clear words.** Cut setup lines, transitions, and context the reader already knows. If plans are already on screen, drop "the plan" and "of the $100 plan".
-- **Spoken verbs and "you".** Say "gives you" not "offers", "cuts" not "reduces", "gets" not "receives". Use contractions ("don't", "it's", "you'll") and direct "you".
-- **Natural shorthand.** Use `mins`, `hrs`, `secs`, `4x`, `10k`, `$200` when instantly clear. Short fragments work when natural, like "should last 40 mins". Never use cryptic abbreviations.
-- **Normal keyboard text.** Use `4x` not `4×`, straight quotes, periods, and commas. No em dashes, en dashes, or decorative emojis.
-- **Everyday words.** Use "use" not "utilize", "help" not "facilitate", "start" not "commence", "fix" not "remediate". Use one name per thing.
-- **Cut fluff and no-brainers.** Drop weak fillers ("very", "really", "actually", "just") and subtitles or helper text that repeat the heading.
-- **Active voice, varied rhythm.** Say who does what. One idea per line. Mix short and medium sentences so it does not sound robotic.
-- **Answer first, stop when done.** No warmup opener, no chatbot filler ("Great question!", "Hope this helps!"), and no wrap-up summary.
+- **Drop known context.** Cut setups, transitions, and words already clear on screen. If plans are on screen, drop "the plan" and "of the $100 plan".
+- **Spoken verbs and "you".** "gives you" not "offers", "cuts" not "reduces", "gets" not "receives". Use contractions ("don't", "it's", "you'll") and "you".
+- **Everyday shorthand.** `mins`, `hrs`, `secs`, `4x`, `10k`, `$200` when instant to read. Short fragments work ("should last 40 mins"). Skip cryptic shorthand.
+- **Plain keyboard text.** `4x` not `4×`, straight quotes, periods, commas. No em dashes, en dashes, or decorative emojis.
+- **Simple words.** "use" not "utilize", "help" not "facilitate", "start" not "commence", "fix" not "remediate". One name per thing.
+- **Cut filler and no-brainers.** Drop "very", "really", "actually", "just", and subtitles that repeat the heading.
+- **Active and natural rhythm.** Say who does what. One idea per line. Mix short and medium lines so it doesn't sound robotic.
+- **Answer first, stop when done.** No warmup, no chatbot lines ("Great question!", "Hope this helps!"), no wrap-up.
 
-## Copywriting in Honey's style
+## Cut AI tells
 
-Apply these when writing landing pages, pricing, feature pages, emails, posts, or UI copy:
-
-- **Clarity beats clever.** Say what it does and what the user gets, in words customers actually use.
-- **Run the three-question check on every key line.** Can the reader picture it? Can it be proven true or false? Could a competitor paste this exact line on their site? If a competitor could use it, rewrite from real facts or flag `[NEED: differentiator]`.
-- **Ration the punch.** Keep most lines plain and factual. Save punch for the headline and one key point.
-- **Clear buttons and CTAs.** Name what happens next: "Start free trial", "See pricing", "Export CSV". Never "Submit", "Learn more", or "Click here".
-- **One job per section.** Lead with the user's real problem or outcome, give real numbers or proof, handle the obvious doubt, then give one clear CTA.
-- **Give options when it helps.** For headlines or CTAs, give 2 or 3 short picks when writing from scratch. For point edits, return only the changed lines.
-
-## Cut these AI tells
-
-- **Contrast tricks.** "It's not X, it's Y" or "Not just X, but Y". State Y directly.
-- **Negation lists.** "No setup, no spreadsheets, no hassle." Say what happens instead. Keep a real absence once near the CTA ("No card needed").
-- **Trailing pile-ons.** A full claim followed by extra commas, "-ing" add-ons ("...ensuring smoother workflows"), or stacked clauses. End at the fact.
-- **Self-answered questions and colon reveals.** "The result? 3x faster." or "The best part: it works." Just say it.
-- **Fragment drumbeat.** "Simple. Fast. Done." Merge into one real fact.
-- **Hype and corporate words.** Additionally, crucial, delve, elevate, enhance, foster, game-changer, landscape, leverage, optimize, pivotal, robust, seamless, showcase, streamline, unlock, vibrant.
+- **Contrast tricks.** "It's not X, it's Y", "Not just X, but Y". Say Y straight.
+- **Negation lists.** "No setup, no spreadsheets, no hassle." Say what happens. One real absence near a CTA is fine ("No card needed").
+- **Trailing pile-ons.** Extra commas or "-ing" add-ons ("...ensuring smoother workflows") after a full claim. Stop at the fact.
+- **Fake setups.** "The result? 3x faster." or "The best part: it works." Just say it.
+- **Fragment drumbeat.** "Simple. Fast. Done." Replace with one real fact.
+- **Hype words.** Additionally, crucial, delve, elevate, enhance, foster, game-changer, landscape, leverage, optimize, pivotal, robust, seamless, showcase, streamline, unlock, vibrant.
 - **Stock openers.** "In today's world", "Here's the thing", "Whether you're X or Y", "Say goodbye to", "It's worth noting".
-- **Forced threes.** Use one, two, or four items if that matches the facts.
-
-## Match the channel
-
-- **Chat, Slack, replies.** Tightest. Spoken shorthand and short fragments welcome as long as it reads cleanly at a glance.
-- **UI, buttons, tooltips, errors.** Shortest text that tells the user what happens or how to fix it. Delete obvious descriptions.
-- **Pages, pricing, emails, posts.** Follow the copywriting rules above. Plain, specific, zero hype.
-- **Agent docs (`SKILL.md`, `AGENTS.md`).** Say what to do, not only what to avoid. Keep one source of truth, a checkable done line, put steps up top, push extra reference into linked files, and delete rules the model already follows by default.
+- **Forced threes.** Use 1, 2, or 4 items when the facts call for it.
 
 ## Before and after
 
