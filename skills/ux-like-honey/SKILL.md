@@ -1,5 +1,5 @@
 ---
-name: honey-ux
+name: ux-like-honey
 description: Ruthless full-app UX, information architecture, KPI, legacy, copy, and global state teardown with an interactive before versus after HTML mockup.
 disable-model-invocation: true
 ---
