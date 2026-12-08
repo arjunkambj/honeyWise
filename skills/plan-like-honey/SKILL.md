@@ -58,3 +58,4 @@ Read [`references/html-plan-spec.md`](references/html-plan-spec.md) first.
 - `/ux-like-honey` first if the whole app needs a route, KPI, or dead-code audit.
 - `/design-like-honey` when the plan needs styled UI design or visual polish.
 - `/write-like-honey` to write or tighten final user-facing copy and docs.
+- `/ship-like-honey` once the plan is approved to build, test, and open or merge PRs.
