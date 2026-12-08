@@ -8,6 +8,7 @@ List every sidebar link, nav item, tab, modal, and settings page.
 
 - Walk real user jobs from start to end. Note duplicates, dead ends, and extra clicks.
 - Cut, merge, or move any page that only exists because a feature shipped alone.
+- Rethink route names, URLs, nav labels, and page titles so every name is clear and short.
 - List small things that make no sense: wrong labels, pages missing from search, bad tab order, extra wrappers.
 
 ## 2. Page test, block test, and `/10` score
@@ -48,10 +49,10 @@ Estimate lines of code to remove where you can.
 
 ## 5. Copy and tooltips
 
-Sort every subtitle, helper text, and tooltip into four lists:
+Rethink every page description, subtitle, helper text, and tooltip. Never add or keep no-brainer explanations. Sort items into four lists:
 
-1. **Delete.** Obvious text that just repeats the title or label.
-2. **Move to info tooltip.** Long rules or math that clutter the page and fit inside an info icon.
+1. **Delete.** Obvious descriptions, subtitles, and no-brainer text that repeats the title or states the obvious.
+2. **Rewrite or move to info tooltip.** Keep a description only when it adds real meaning, or move long rules and math into an info icon tooltip.
 3. **Add tooltip.** Short codes, jargon, or icon-only buttons with no hover text.
 4. **Pull out or fix.** Key facts hidden in hover text, plus broken or clipped tooltips.
 
