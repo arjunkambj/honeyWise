@@ -1,26 +1,24 @@
-# Interactive HTML mockup specification
+# HTML mockup spec
 
-Build one self-contained HTML file with inline CSS and JavaScript, zero external runtime dependencies, and no local server required.
+Build one HTML file with inline CSS and JavaScript. No external links and no local server.
 
-## Visual fidelity
+## Look and feel
 
-Read the app's real stylesheet and design tokens first. Match its light-mode background, card colors, borders, typography, spacing, radius, and icon style so the mockup looks like the actual product. Match any reference screenshots the user supplied.
+Read the app's real CSS and design tokens first. Match its light-mode colors, borders, font, spacing, and icons so it looks like the real app. Match any screenshots the user shared.
 
-## Required controls and views
+## Required parts
 
-1. **Before versus after toggle.** Switch every screen preview between the current app layout and the proposed layout in place.
-2. **Element audit highlights toggle.** Overlay numbered clickable callout pins on each changed, cut, merged, or questioned element. Clicking a pin opens a concise note explaining what changed and why.
-3. **Interactive screen previews.** Render the app shell and key routes in both Before and After states, with working previews of the proposed navigation and standardized shared controls, such as the dropdown `DateRangePicker` when the app uses dates.
-4. **UX scorecard tab.** Table of every page showing Before `/10`, After `/10` targeting 8 to 9, delta, and the top reason for the jump, plus the overall Before and After app score. Highlight any page cut or merged away.
-5. **KPI audit tab.** Filterable table of every audited KPI with page, metric name, verdict from `KEEP`, `CUT`, `MERGE`, `REPLACE`, or `ADD`, and a one-line reason.
-6. **Copy, tooltips, and global state tab.** The four copy and tooltip buckets beside the global state table showing what persists versus resets across routes.
-7. **Legacy cut list tab.** The three-tier legacy table with file paths and estimated removable lines of code.
+1. **Before versus after toggle.** Flip every screen preview between current and proposed layouts.
+2. **Highlights toggle.** Show numbered clickable pins on every changed, cut, or merged part. Clicking a pin shows what changed and why.
+3. **Screen previews.** Show the main shell and key pages in Before and After, with working nav and shared controls like the dropdown date picker when the app uses dates.
+4. **Scorecard tab.** Every page with Before `/10`, After `/10` targeting 8 to 9, change, and main reason, plus overall score. Mark cut or merged pages clearly.
+5. **KPI tab.** Filterable list of every KPI with page, name, call from `KEEP`, `CUT`, `MERGE`, `REPLACE`, or `ADD`, and one-line reason.
+6. **Copy and state tab.** The four copy and tooltip lists next to the stays versus resets global state table.
+7. **Old code tab.** The three unused-code lists with file paths and lines to cut.
 
-## Self-check before delivery
+## Check before sharing
 
-Verify the generated HTML before presenting it:
-
-- Zero external script, stylesheet, or font URLs required to render cleanly.
-- Every tab, Before versus after toggle, callout pin, KPI filter, and interactive shared control works with zero JavaScript console errors.
-- Every kept page in the scorecard reaches 8 to 9 out of 10 honestly, with zero 10 out of 10 scores.
-- Layout stays clean at desktop width with zero overlapping pins or clipped popovers.
+- Zero external scripts, styles, or fonts.
+- Every tab, toggle, pin, filter, and control works with zero script errors.
+- Every kept page scores 8 to 9 honestly, with zero 10s.
+- Clean layout at desktop width with no overlapping pins or cut-off menus.

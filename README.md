@@ -1,27 +1,25 @@
 # honeyWise
 
-Agent skills by Honey. Every skill follows the `*-like-honey` naming pattern, such as `ux-like-honey`, `ui-like-honey`, `report-like-honey`, and `write-like-honey`.
+Agent skills by Honey. Skills use the `*-like-honey` name pattern, like `ux-like-honey`, `ui-like-honey`, `report-like-honey`, and `write-like-honey`.
 
 ## Skills
 
-| Skill | Trigger | Summary |
+| Skill | Trigger | What it does |
 | --- | --- | --- |
-| `ux-like-honey` | Manual (`/ux-like-honey`) | Read-only full-app UX audit and interactive before versus after HTML mockup targeting 8 to 9 out of 10 on every page. |
+| `ux-like-honey` | Manual (`/ux-like-honey`) | Read-only UX audit and before versus after HTML mockup targeting 8 to 9 out of 10 on every page. |
 
 ## Install
-
-Install with the Agent Skills CLI:
 
 ```bash
 npx skills add arjunkambj/honeyWise
 ```
 
-Or copy a skill folder into your local skills directory:
+Or copy it locally:
 
 ```bash
 cp -r skills/ux-like-honey ~/.agents/skills/ux-like-honey
 ```
 
-## Usage
+## Use
 
-`ux-like-honey` sets `disable-model-invocation: true`, so agents do not trigger it automatically. Invoke it directly with `/ux-like-honey` and point it at the app or repository you want to audit.
+Run `/ux-like-honey` and name the app or repo to audit. Agents do not run it on their own (`disable-model-invocation: true`).
