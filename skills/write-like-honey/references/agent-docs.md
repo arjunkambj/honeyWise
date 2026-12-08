@@ -20,3 +20,10 @@ Use this with `SKILL.md` when writing `AGENTS.md`, `CLAUDE.md`, prompts, or agen
 - **Don't cache the repo.** Skip copying scripts, config values, or folder trees the agent can read in one command. Write only what the repo hides: unwritten rules, why a choice was made, and real gotchas.
 - **Delete no-ops.** Cut any line the model already obeys by default. Test by running, not guessing. If a sentence adds nothing, delete the whole sentence.
 - **Cut stale lines.** Drop rules that no longer match the repo or workflow before they pile up.
+
+## 8 to 9/10 job bar
+
+- Every pointer has a crisp trigger and exact file path.
+- Ordered steps sit at the top; branch-only details live in linked files.
+- Every step ends with a checkable `Done when`.
+- Zero duplicate rules, zero repo-cache bloat, zero no-ops.

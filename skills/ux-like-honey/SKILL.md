@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # UX like Honey
 
-Audit an app and build an interactive before versus after HTML mockup. Read code only. Do not edit app code.
+Audit an app's UX structure (routes, page cuts, KPIs, shared state, shortcuts, dead code) and build one before/after HTML audit mockup. Read code only. Don't edit app code.
 
 ## Step 1. Scope and parallel audit
 
 Read [`references/audit-rubric.md`](references/audit-rubric.md) first.
 
-1. If the repo has more than one app and the user did not name one, ask which app to audit.
+1. If the repo has more than one app and the user didn't name one, ask which app to audit.
 2. Check any screenshots or examples the user shared and use them as the target look.
 3. List all routes, nav items, shared controls, keyboard shortcuts, CSS or design tokens, and product docs.
 4. Split the app by route groups plus four cross-cutting lanes: nav and shared state, keyboard shortcuts, old unused code, and copy and tooltips. Run up to 12 parallel read-only subagents using the rubric and output format in `references/audit-rubric.md`.
@@ -32,10 +32,18 @@ Read [`references/audit-rubric.md`](references/audit-rubric.md) first.
 Read [`references/mockup-spec.md`](references/mockup-spec.md) first.
 
 1. Build one HTML file using the app's light-mode styles and any examples the user shared.
-2. Run the check list in `references/mockup-spec.md` before finishing.
+2. Run the checklist in `references/mockup-spec.md` before finishing.
 
 **Done when.** Every toggle, pin, filter, tab, shortcut, and shared control works with zero script errors.
 
 ## Step 4. Deliver
 
 Show the HTML mockup inline when supported and share the file path. Give a short summary: overall Before to After score, top page cuts and renames, KPI calls, keyboard shortcuts, old code to cut, and shared state rules. Stop and wait for the user.
+
+**Done when.** The mockup is shared with the summary and zero app files were edited.
+
+## Pairs with
+
+- `/plan-like-honey` to turn approved cuts into a rollout and PR plan.
+- `/design-like-honey` to restyle colors, layout craft, or build the UI.
+- `/write-like-honey` to rewrite flagged copy, labels, and tooltips.

@@ -28,15 +28,21 @@ Cut every word you don't need, then stop before meaning blurs. If cutting a word
 
 ## How to run
 
-1. **Check the input.**
+1. **Name the job.** State in one line what this piece must solve (get a click, answer fast, make an agent follow steps, cut fluff).
+2. **Check the input.**
    - **Blank or slop.** Build from real facts.
    - **Real voice.** Keep their angle and words. Cut bloat and AI tells.
    - **Point edit.** Touch only what was asked.
-2. **Lock the facts.** Keep every real number, name, and claim. Never make up proof. Missing proof gets `[NEED: ...]` plus what unlocks it.
-3. **Write it how you'd say it.** Lead with the point. Follow the rules below and any guide you loaded.
-4. **Cut to the limit.** Drop repeated context and filler until one more cut hurts clarity.
+3. **Lock the facts.** Keep every real number, name, and claim. Never make up proof. Missing proof gets `[NEED: ...]` plus what unlocks it.
+4. **Write it how you'd say it.** Lead with the point. Follow the rules below and any guide you loaded.
+5. **Cut to the limit.** Drop repeated context and filler until one more cut hurts clarity.
+6. **Score to 8 to 9/10.** Rate two things honestly out of 10:
+   - **Job (`/10`).** How well it solves the problem from step 1 (use the 8 to 9 bar in the guide you loaded).
+   - **Writing (`/10`).** Fewest clear words, spoken English, zero AI tells, right on the understandable limit.
+   - **Scale.** 1 to 5 misses the job or reads like a bot. 6 to 7 is usable with extra words or weak proof. 8 solves the job cleanly in plain words. 9 is sharp and complete where cutting more blurs it. Never give 10 without live testing.
+   - If either score lands under 8, fix the weak spot and re-score. Never fake an 8. For any 9, note what stops it from being 10. Print the scores on full drafts, pages, docs, and skills; keep them internal on tiny one-line edits.
 
-**Done when.** Every fact stays, zero AI tells remain, every line reads clear at a glance, and one more cut blurs the meaning.
+**Done when.** Every fact stays, zero AI tells remain, every line reads clear at a glance, and both Job and Writing honestly score 8 to 9/10.
 
 ## Core voice rules
 
@@ -70,3 +76,7 @@ Cut every word you don't need, then stop before meaning blurs. If cutting a word
 | Our platform isn't just another reporting tool. It brings your revenue, ad spend, and margin together in one seamless view so teams can make faster decisions. | See your revenue, ad spend, and margin on one screen. |
 | No setup call, no templates, no waiting on IT. You can connect your Shopify store in five minutes. | Connect your Shopify store in 5 mins. |
 | In order to ensure consistency across the codebase, it is important to always run the test suite before submitting your changes. | Run tests before pushing. |
+
+## Pairs with
+
+- `/ux-like-honey`, `/plan-like-honey`, and `/design-like-honey` handle app UX audits, feature plans, and visual UI craft; use this skill for the words inside any of them.

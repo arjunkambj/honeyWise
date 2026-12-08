@@ -32,5 +32,12 @@ Use this with `SKILL.md` for landing pages, pricing, feature pages, emails, post
 
 ## What to return
 
-- **Full page or section:** clean copy by section, 2 or 3 short headline or CTA picks, and any `[NEED: ...]` proof gaps.
+- **Full page or section:** clean copy by section, 2 or 3 short headline or CTA picks, `[NEED: ...]` proof gaps, and Job + Writing `/10` scores.
 - **Point edit:** changed lines only with a one-line reason each.
+
+## 8 to 9/10 job bar
+
+- Clear payoff on first read in customer words.
+- Real proof on every claim (or `[NEED: ...]` flagged).
+- Key lines pass the three-question and competitor swap checks.
+- Answers the main doubt and ends with one clear action CTA.

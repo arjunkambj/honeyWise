@@ -23,7 +23,8 @@ description: What it does and when to use it.
 ---
 ```
 
-- **`name`:** lowercase letters, numbers, and hyphens only, max 64 chars, matches the folder name. Never use `claude` or `anthropic`.
+- **One clear job, no overlap.** Give each skill a distinct scope that doesn't collide with another skill's rules or triggers.
+- **Name and folder.** Lowercase letters, numbers, and hyphens only, max 64 chars, matches the folder name. Never use `claude` or `anthropic`.
 - **`description`:** third-person only (never "I can" or "You can"). For auto-triggered skills, name **what** it does plus **when** to use it with clear trigger phrases, because models tend to under-trigger vague descriptions. Keep it short since it loads on every turn.
 
 ## Pick who triggers it
@@ -53,3 +54,10 @@ description: What it does and when to use it.
 - **Trigger test.** Run real prompts that should fire the skill and near-miss prompts that should stay quiet. Fix missed triggers or clashes with other skills.
 - **Run test.** Run real tasks end to end and check that the agent follows every step and hits `Done when`.
 - **Model test.** Test on the models you actually use. Fast models often need clearer steps; stronger models do better with less hand-holding.
+
+## 8 to 9/10 job bar
+
+- Valid frontmatter, clean `name`, third-person triggers, and right invocation and safety mode (`disable-model-invocation: true` on side effects).
+- `SKILL.md` stays well under 500 lines; all `references/` link one level deep with `/` paths.
+- Freedom matches risk (short prose for judgment, scripts or exact commands for fragile steps).
+- Real trigger, run, and model checks pass with no generic filler.
