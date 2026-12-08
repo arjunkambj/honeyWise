@@ -6,7 +6,7 @@ Agent skills by Honey. Every skill follows the `*-like-honey` naming pattern, su
 
 | Skill | Trigger | Summary |
 | --- | --- | --- |
-| `ux-like-honey` | Manual (`/ux-like-honey`) | Full-app UX, information architecture, KPI, legacy, copy, and global state teardown with an interactive before versus after HTML mockup. |
+| `ux-like-honey` | Manual (`/ux-like-honey`) | Read-only full-app UX audit and interactive before versus after HTML mockup targeting 8 to 9 out of 10 on every page. |
 
 ## Install
 
@@ -24,4 +24,4 @@ cp -r skills/ux-like-honey ~/.agents/skills/ux-like-honey
 
 ## Usage
 
-`ux-like-honey` sets `disable-model-invocation: true`, so agents do not trigger it automatically. Invoke it directly with `/ux-like-honey` and point it at the app or repository you want to overhaul.
+`ux-like-honey` sets `disable-model-invocation: true`, so agents do not trigger it automatically. Invoke it directly with `/ux-like-honey` and point it at the app or repository you want to audit.
