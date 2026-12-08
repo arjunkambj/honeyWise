@@ -65,6 +65,15 @@ Find controls and state that drift across pages.
 - Write one state rule: what stays when changing pages, like date range, workspace, or brand, and what resets, like table search, page number, or local filters.
 - Flag pages that break these rules.
 
+## 7. Keyboard shortcuts
+
+Hunt for every keyboard listener, hotkey config, and command menu in the codebase.
+
+- Flag broken shortcuts, duplicate keys, conflicts with browser or OS defaults, and shortcuts that fire while typing in an input.
+- Add shortcuts that make sense for repeated actions like search, navigation, modals, filters, save, undo, and list rows. Skip rare actions.
+- Use standard keys users know. Show each shortcut in a tooltip, command menu, or `?` help modal.
+- Mark each shortcut `KEEP`, `FIX`, `CUT`, or `ADD`, with its scope and exact file paths for existing shortcuts.
+
 ## Subagent output format
 
 Return these six short sections with exact file paths:
@@ -74,4 +83,4 @@ Return these six short sections with exact file paths:
 3. **Page and block calls.** `KEEP`, `CUT`, `MERGE`, or `MOVE`, plus After score out of 10.
 4. **Small bugs.** Things that make no sense.
 5. **KPI calls.** Every metric verdict on the page.
-6. **Copy, controls, state, and old code.** All hits in those four areas.
+6. **Copy, controls, state, shortcuts, and old code.** All hits in those five areas.
