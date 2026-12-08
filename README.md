@@ -1,6 +1,6 @@
 # honeyWise
 
-Honey's agent skills. Separate jobs, zero overlap, built to work together.
+Honey's agent skills. Five separate jobs, zero overlap, repo- and model-agnostic, built to work together.
 
 ## Skills
 
@@ -10,11 +10,9 @@ Honey's agent skills. Separate jobs, zero overlap, built to work together.
 | [`plan-like-honey`](skills/plan-like-honey/SKILL.md) | **Build plan (read-only).** Real context check, root problem, simplest v1, user/staff/backend flow, rollout, PR split, HTML plan. | `/ship-like-honey` to build, `/design-like-honey` for UI craft, `/write-like-honey` for copy |
 | [`design-like-honey`](skills/design-like-honey/SKILL.md) | **Visual design and UI craft.** Job-first UI design (dashboards, landing pages, reports, flows), clean defaults, Craft details, visual QA. | `/ux-like-honey` for app audit, `/plan-like-honey` for backend plan, `/write-like-honey` for copy |
 | [`write-like-honey`](skills/write-like-honey/SKILL.md) | **Words.** Plain spoken English up to the understandable limit, copywriting, agent docs, and creating skills. | Feeds clean words into every skill above |
-| [`ship-like-honey`](skills/ship-like-honey/SKILL.md) | **Build and ship.** Parallel build, real browser/command checks, small feature-wise PRs, AFK report (adds merge with `merge`). | `babysit-pr` or `babysit-pr-merge` per PR |
-| [`babysit-pr`](skills/babysit-pr/SKILL.md) | **Clear a PR.** Pre-PR review, open PR, triage review bot + CI + human comments, mandatory pre-push fix audit, leave open. | Human merge, or called by `ship-like-honey` |
-| [`babysit-pr-merge`](skills/babysit-pr-merge/SKILL.md) | **Clear and merge a PR.** Runs `babysit-pr` then merges the exact cleared head SHA. | Called by `ship-like-honey merge` |
+| [`ship-like-honey`](skills/ship-like-honey/SKILL.md) | **Build and ship.** Parallel worktrees (up to 20 agents), real checks, small feature-wise PRs, built-in PR babysitting (plus `merge` and `pr` modes). | Runs after `/plan-like-honey` |
 
-Every skill targets an honest **8 to 9/10** (never fake an 8, never give 10 without live proof).
+All skills are manual-only (`disable-model-invocation: true`) and target an honest **8 to 9/10** (never fake an 8, never give 10 without live proof).
 
 ## Install
 
@@ -28,5 +26,4 @@ npx skills add arjunkambj/honeyWise -g -a claude-code -a antigravity
 - `/plan-like-honey` + feature, fix, or ticket to plan
 - `/design-like-honey` + page, component, or flow to design or polish
 - `/write-like-honey` + text to write or tighten
-- `/ship-like-honey` (or `/ship-like-honey merge`) + approved plan or task
-- `/babysit-pr` or `/babysit-pr-merge` + PR or current branch
+- `/ship-like-honey` (or `merge` / `pr` / `pr merge`) + approved plan, task, or PR
