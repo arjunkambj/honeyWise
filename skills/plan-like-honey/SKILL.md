@@ -1,6 +1,6 @@
 ---
 name: plan-like-honey
-description: Research real context, cut scope to a clean v1, review with fresh eyes to 8 to 9/10, and show one plain-English HTML plan before coding.
+description: Research real context, cut scope to a clean v1, review with fresh eyes to 8 to 9/10, and show one visual HTML plan before coding.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Plan a feature, fix, or refactor before writing code: verify the root problem, c
 
 ## Step 1. Gather real context and verify the problem
 
-1. Read the relevant code, database schema, and product docs first.
+1. Read the relevant code, affected screens or interfaces, schema, and product docs first.
 2. Pull any linked Linear tickets, Slack threads, Notion pages, meeting notes, or live pages the user named.
 3. Check how similar features or integrations already work in the repo so we reuse one pattern instead of building a second one.
 4. State the real root problem in one line. Say so straight if the real problem isn't what someone assumed.
@@ -43,15 +43,15 @@ Plan a feature, fix, or refactor before writing code: verify the root problem, c
 
 **Done when.** Fresh review feedback is folded in and the solution honestly scores 8 to 9/10.
 
-## Step 4. Build the HTML plan and deliver
+## Step 4. Build the visual HTML plan and deliver
 
-Read [`references/html-plan-spec.md`](references/html-plan-spec.md) first.
+Read [`references/html-plan-spec.md`](references/html-plan-spec.md) first for the layout, UI mockup, and text-limit rules.
 
-1. Build one self-contained light-mode HTML plan. On updates, edit the same file in place instead of creating a new plan file.
-2. Make reversible choices directly and note each in one line. List only real one-way choices as a short numbered list (`1.`, `2.`, `3.`) with a recommended pick on each.
-3. Show the HTML plan inline when supported (never just a screenshot) and share the file path. Stop and wait for approval.
+1. Build one self-contained light-mode HTML plan with real Before/After UI and problem callouts, not a wall of text. On updates, edit the same file in place.
+2. Make reversible choices directly and log each in one line. List only real one-way choices as a short numbered list (`1.`, `2.`, `3.`) with a recommended pick on each.
+3. Show the HTML plan inline when supported (never just a screenshot), share the file path, and don't repeat the plan in chat. Stop and wait for approval.
 
-**Done when.** The HTML plan works with zero script errors, reads cleanly for a non-tech teammate, and lists every open decision with a recommendation.
+**Done when.** Before and After renders real UI with problem callouts, zero prose paragraphs appear anywhere, every tab and toggle works with zero script errors, and every open decision has a recommendation.
 
 ## Pairs with
 
