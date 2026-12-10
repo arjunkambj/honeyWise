@@ -1,12 +1,11 @@
 ---
 name: write-like-honey
-description: Write or tighten text in plain, human English using the fewest clear words, with guides for copywriting, agent docs, and skills.
-disable-model-invocation: true
+description: Write or tighten text in plain, complete spoken English, with guides for copywriting, agent docs, and skills. Use when writing or editing page copy, UI microcopy, plans, emails, agent docs, or skills, or when asked to tighten text.
 ---
 
 # Write like Honey
 
-Use the fewest plain words that read clear on the first pass. Talk like a sharp friend, not a manual or bot.
+Write in plain, complete spoken English. Sound like a sharp friend talking clearly, not a manual, a bot, or a telegram.
 
 ## Load the matching guide first
 
@@ -18,65 +17,80 @@ Read the guide that fits your task before drafting:
 
 Chat, Slack, and short replies need only this file.
 
-## The understandable limit
+## Clear sentences first, short second
 
-Cut every word you don't need, then stop before meaning blurs. If cutting a word makes someone pause or guess, keep it.
+Clarity always beats word count. Cut filler words, but never cut grammar.
 
-- **Too long (bot).** The $200 plan offers 4× the usage of the $100 plan, so it should last 40 minutes.
-- **Just right (Honey).** $200 gives you 4x the usage, should last 40 mins
-- **Too short (cryptic).** $200 = 4x, 40m
+- **In prose, docs, emails, and plans:** Always write complete sentences with a subject, a verb, and small connecting words (`a`, `the`, `so`, `that`, `to`). Read every line out loud; if it sounds clipped or forces the reader to guess, add the missing word back.
+- **In UI labels, buttons, tooltips, and quick Slack replies:** Short fragments are fine when the screen or thread already supplies the context.
+
+Compare the four levels:
+
+- **Too wordy (bot):** The $200 plan offers 4× the usage of the $100 plan, so it should last 40 minutes.
+- **Clear prose (Honey):** The $200 plan gives you 4x the usage, so it should last 40 mins.
+- **UI or Slack shorthand (context already on screen):** $200 gives you 4x the usage (about 40 mins).
+- **Broken (too short):** $200 = 4x, 40m / 4x usage, last 40 mins.
 
 ## How to run
 
-1. **Name the job.** State in one line what this piece must solve (get a click, answer fast, make an agent follow steps, cut fluff).
-2. **Check the input.**
-   - **Blank or slop.** Build from real facts.
-   - **Real voice.** Keep their angle and words. Cut bloat and AI tells.
-   - **Point edit.** Touch only what was asked.
-3. **Lock the facts.** Keep every real number, name, and claim. Never make up proof. Missing proof gets `[NEED: ...]` plus what unlocks it.
-4. **Write it how you'd say it.** Lead with the point. Follow the rules below and any guide you loaded.
-5. **Cut to the limit.** Drop repeated context and filler until one more cut hurts clarity.
-6. **Score to 8 to 9/10.** Rate two things honestly out of 10:
-   - **Job (`/10`).** How well it solves the problem from step 1 (use the 8 to 9 bar in the guide you loaded).
-   - **Writing (`/10`).** Fewest clear words, spoken English, zero AI tells, right on the understandable limit.
-   - **Scale.** 1 to 5 misses the job or reads like a bot. 6 to 7 is usable with extra words or weak proof. 8 solves the job cleanly in plain words. 9 is sharp and complete where cutting more blurs it. Never give 10 without live testing.
-   - If either score lands under 8, fix the weak spot and re-score. Never fake an 8. For any 9, note what stops it from being 10. Print the scores on full drafts, pages, docs, and skills; keep them internal on tiny one-line edits.
+1. **Name the job.** State in one sentence what this piece needs to do (get a click, answer a question fast, make an agent follow steps, tighten a draft).
+2. **Match the input.**
+   - **Blank or AI slop:** Draft fresh from real facts.
+   - **Real voice:** Keep the author's angle and everyday words, and trim only bloat and AI tells.
+   - **Point edit:** Change only the lines asked for.
+3. **Lock the facts.** Keep every real number, name, and claim. Never invent proof. Mark missing proof with `[NEED: ...]` and name what unlocks it.
+4. **Write it how you would say it.** Lead with the main point. Follow the voice rules below and any guide you loaded.
+5. **Trim filler without breaking grammar.** Cut fluff and repeated context, then stop while every sentence still reads smoothly on the first pass.
+6. **Run the pass/fail check.** Before replying, confirm every box holds:
+   - Every prose sentence has a clear subject and verb and makes sense out loud on the first read.
+   - Every real fact stays intact and zero claims were invented.
+   - Zero AI tells or hype words remain.
+   - It directly solves the step-1 job (plus any guide checks you loaded).
+   If any check fails, rewrite the weak line before sending.
 
-**Done when.** Every fact stays, zero AI tells remain, every line reads clear at a glance, and both Job and Writing honestly score 8 to 9/10.
+**Done when.** Every check above passes and every line reads naturally on the first pass.
 
 ## Core voice rules
 
-- **Drop known context.** Cut setups, transitions, and words already clear on screen. If plans are on screen, drop "the plan" and "of the $100 plan".
-- **Spoken verbs and "you".** "gives you" not "offers", "cuts" not "reduces", "gets" not "receives". Use contractions ("don't", "it's", "you'll") and "you".
-- **Everyday shorthand.** `mins`, `hrs`, `secs`, `4x`, `10k`, `$200` when instant to read. Short fragments work ("should last 40 mins"). Skip cryptic shorthand.
-- **Plain keyboard text.** `4x` not `4×`, straight quotes, periods, commas. No em dashes, en dashes, or decorative emojis.
-- **Simple words.** "use" not "utilize", "help" not "facilitate", "start" not "commence", "fix" not "remediate". One name per thing.
-- **Cut filler and no-brainers.** Drop "very", "really", "actually", "just", and subtitles that repeat the heading.
-- **Active and natural rhythm.** Say who does what. One idea per line. Mix short and medium lines so it doesn't sound robotic.
-- **Answer first, stop when done.** No warmup, no chatbot lines ("Great question!", "Hope this helps!"), no wrap-up.
+- **Complete sentences in prose.** Keep subjects, verbs, and glue words (`the`, `a`, `so`, `that`). Save fragments for buttons, badges, labels, and quick Slack replies.
+- **Spoken verbs and "you".** Use "gives you" instead of "offers", "cuts" instead of "reduces", and "gets" instead of "receives". Use natural contractions ("don't", "it's", "you'll").
+- **Everyday shorthand only when instant to read.** `mins`, `hrs`, `secs`, `4x`, `10k`, and `$200` are great. Skip cryptic abbreviations (`40m`, `w/`, `approx.`).
+- **Plain keyboard text.** Use `4x` instead of `4×`, straight quotes, periods, and commas. Skip em dashes, en dashes, and decorative emojis.
+- **Simple words.** Use "use" instead of "utilize", "help" instead of "facilitate", "start" instead of "commence", and "fix" instead of "remediate". Use one name for each thing.
+- **Cut filler and obvious subtitles.** Remove "very", "really", "actually", "just", and subtitles that only repeat the heading.
+- **Active voice and natural rhythm.** Say who does what. Mix short and medium sentences so it reads like a human, not a bullet list of staccato hits.
+- **Answer first and stop when done.** Skip warmups, chatbot pleasantries ("Great question!", "Hope this helps!"), and wrap-up paragraphs.
 
-## Cut AI tells
+## Rewrite AI tells
 
-- **Contrast tricks.** "It's not X, it's Y", "Not just X, but Y". Say Y straight.
-- **Negation lists.** "No setup, no spreadsheets, no hassle." Say what happens. One real absence near a CTA is fine ("No card needed").
-- **Trailing pile-ons.** Extra commas or "-ing" add-ons ("...ensuring smoother workflows") after a full claim. Stop at the fact.
-- **Fake setups.** "The result? 3x faster." or "The best part: it works." Just say it.
-- **Fragment drumbeat.** "Simple. Fast. Done." Replace with one real fact.
-- **Hype words.** Additionally, crucial, delve, elevate, enhance, foster, game-changer, landscape, leverage, optimize, pivotal, robust, seamless, showcase, streamline, unlock, vibrant.
-- **Stock openers.** "In today's world", "Here's the thing", "Whether you're X or Y", "Say goodbye to", "It's worth noting".
-- **Forced threes.** Use 1, 2, or 4 items when the facts call for it.
+- **Contrast tricks ("It's not X, it's Y"):** State Y directly.
+- **Negation lists ("No setup, no spreadsheets, no hassle"):** Say what actually happens. One concrete absence near a CTA is fine ("No card needed").
+- **Trailing "-ing" add-ons ("...ensuring smoother workflows"):** Stop the sentence at the real fact.
+- **Fake setups ("The result? 3x faster."):** Just state the result.
+- **Fragment drumbeat ("Simple. Fast. Done."):** Replace with one real fact.
+- **Hype words (delve, elevate, game-changer, leverage, pivotal, robust, seamless, streamline, unlock):** Replace with the plain verb or concrete result.
+- **Stock openers ("In today's world", "Here's the thing", "It's worth noting"):** Delete the opener and start with the point.
 
 ## Before and after
 
-| Before (bot or wordy) | After (Honey) |
+### Prose, docs, and messages (complete sentences)
+
+| Before (wordy or bot) | After (Honey) |
 | --- | --- |
-| The $200 plan offers 4× the usage of the $100 plan, so it should last 40 minutes. | $200 gives you 4x the usage, should last 40 mins |
+| The $200 plan offers 4× the usage of the $100 plan, so it should last 40 minutes. | The $200 plan gives you 4x the usage, so it should last 40 mins. |
+| I have completed the migration and verified that all existing routes are functioning as expected without any regressions. | The migration is done. I checked all routes and everything works. |
+| Our platform isn't just another reporting tool. It brings your revenue, ad spend, and margin together in one seamless view so teams can make faster decisions. | See your revenue, ad spend, and margin on one screen so your team can decide faster. |
+| No setup call, no templates, no waiting on IT. You can connect your Shopify store in five minutes. | You can connect your Shopify store in 5 mins. |
+| In order to ensure consistency across the codebase, it is important to always run the test suite before submitting your changes. | Always run the test suite before you push. |
+
+### UI microcopy and quick Slack replies (fragments allowed)
+
+| Before (wordy) | After (Honey) |
+| --- | --- |
 | Unable to save your changes at this time. Please check your internet connection and try again. | Couldn't save. Check your connection and try again. |
-| I have completed the migration and verified that all existing routes are functioning as expected without any regressions. | Migration's done. Checked all routes, everything works. |
-| Our platform isn't just another reporting tool. It brings your revenue, ad spend, and margin together in one seamless view so teams can make faster decisions. | See your revenue, ad spend, and margin on one screen. |
-| No setup call, no templates, no waiting on IT. You can connect your Shopify store in five minutes. | Connect your Shopify store in 5 mins. |
-| In order to ensure consistency across the codebase, it is important to always run the test suite before submitting your changes. | Run tests before pushing. |
+| The $200 plan card subtitle (plans already visible) | 4x the usage (about 40 mins) |
+| Click here to export your current table view as a CSV file | Export CSV |
 
 ## Pairs with
 
-- `/ux-like-honey`, `/plan-like-honey`, and `/design-like-honey` handle app UX audits, feature plans, and visual UI craft; use this skill for the words inside any of them.
+- `/ux-like-honey`, `/plan-like-honey`, and `/design-like-honey` handle app UX audits, feature plans, and visual UI craft. This skill supplies the plain-English voice inside any of them.

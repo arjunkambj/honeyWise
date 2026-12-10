@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__PLAN_TITLE__</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #27272a;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --accent: #3f3f46;
+      --accent-ink: #ffffff;
+      --problem: #be123c;
+      --problem-bg: #fff1f2;
+      --problem-border: #fecdd3;
+      --fix: #047857;
+      --fix-bg: #ecfdf5;
+      --fix-border: #a7f3d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .root-problem {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    /* Primary tabs */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 400;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 100ms ease-out;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .tab-btn:active { transform: scale(0.97); }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 500;
+    }
+
+    .tab-count {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.06);
+      color: inherit;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Controls bar on Tab 1 */
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .mode-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 100ms ease-out;
+    }
+
+    .mode-btn:hover { color: var(--ink); background: var(--surface-subtle); }
+    .mode-btn:active { transform: scale(0.97); }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-wrap input {
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* Before / After Stage */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .stage-grid[data-view="split"] {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .stage-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .stage-grid[data-view="before"] .stage-frame[data-side="after"] { display: none; }
+    .stage-grid[data-view="after"] .stage-frame[data-side="before"] { display: none; }
+
+    .frame-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .frame-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .dot-before {
+      width: 8px; height: 8px; border-radius: 9999px; background: var(--problem);
+    }
+
+    .dot-after {
+      width: 8px; height: 8px; border-radius: 9999px; background: var(--fix);
+    }
+
+    .ui-canvas {
+      position: relative;
+      padding: 20px;
+      min-height: 240px;
+      background: var(--surface);
+    }
+
+    /* Pins on UI elements */
+    .pin-anchor {
+      position: relative;
+    }
+
+    .pin-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pin {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: transform 100ms ease-out;
+    }
+
+    .pin:active { transform: scale(0.95); }
+
+    .pin-problem {
+      background: var(--problem);
+      color: #ffffff;
+    }
+
+    .pin-fix {
+      background: var(--fix);
+      color: #ffffff;
+    }
+
+    .pin.selected {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .pin-tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      line-height: 1.3;
+    }
+
+    .pin-tag-problem {
+      background: var(--problem-bg);
+      border-color: var(--problem-border);
+      color: var(--problem);
+    }
+
+    .pin-tag-fix {
+      background: var(--fix-bg);
+      border-color: var(--fix-border);
+      color: var(--fix);
+    }
+
+    .pins-hidden .pin,
+    .pins-hidden .pin-tag {
+      display: none !important;
+    }
+
+    /* Pin inspector strip */
+    .pin-inspector {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      min-height: 40px;
+    }
+
+    /* Trade-off strip */
+    .tradeoffs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .strip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clean-list {
+      margin: 0;
+      padding: 0 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li { line-height: 1.4; }
+
+    /* Tab 2: How it works */
+    .sides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    /* Tab 3: Rollout & PRs */
+    .pr-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .pr-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .pr-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .pr-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .pr-summary {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    details {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    .path-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Tab 4: Decisions */
+    .decision-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .decision-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .decision-num {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .decision-q {
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .decision-rec {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .sub-block {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    /* Reusable mock UI helpers for Before/After slots */
+    .mock-surface {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      padding: 14px 16px;
+    }
+
+    .mock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 8px;
+    }
+
+    .mock-input {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 13px;
+    }
+
+    .mock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .mock-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    @media (max-width: 820px) {
+      .stage-grid[data-view="split"],
+      .tradeoffs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tab-btn, .mode-btn, .pin { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>__PLAN_TITLE__</h1>
+          <p class="root-problem">__ROOT_PROBLEM__</p>
+        </div>
+        <div class="badges">
+          <span class="badge">__SCOPE_TAG__</span>
+          <span class="badge badge-warn">__OPEN_DECISIONS_COUNT__ open decisions</span>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Plan sections">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="before-after">Before &amp; After</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="how-it-works">How it works</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="rollout-prs">Rollout &amp; PRs <span class="tab-count">__PR_COUNT__</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="decisions">Decisions <span class="tab-count">__OPEN_DECISIONS_COUNT__</span></button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: BEFORE & AFTER -->
+    <section class="panel active" id="panel-before-after" role="tabpanel">
+      <div class="stage-bar">
+        <div class="mode-group" role="group" aria-label="Comparison view">
+          <button class="mode-btn" data-mode="before" aria-pressed="true">Before</button>
+          <button class="mode-btn" data-mode="after" aria-pressed="false">After</button>
+          <button class="mode-btn" data-mode="split" aria-pressed="false">Side by side</button>
+        </div>
+
+        <label class="toggle-wrap">
+          <input type="checkbox" id="toggle-problems" checked />
+          <span>Show problem pins</span>
+        </label>
+      </div>
+
+      <div class="stage-grid" id="stage-grid" data-view="before">
+        <div class="stage-frame" data-side="before">
+          <div class="frame-chrome">
+            <span class="frame-label"><span class="dot-before"></span> Before (__BEFORE_SURFACE_LABEL__)</span>
+            <span>Current behavior</span>
+          </div>
+          <div class="ui-canvas" id="before-ui">
+            <!-- SLOT:BEFORE_UI
+              Render real UI (or a visual node/SVG flow for pure backend).
+              Place numbered red pins directly on broken elements:
+              <div class="pin-row">
+                <button class="pin pin-problem" data-pin="1" data-note="One clear sentence describing the bug.">1</button>
+                <span class="pin-tag pin-tag-problem">Short tag</span>
+              </div>
+            -->
+          </div>
+        </div>
+
+        <div class="stage-frame" data-side="after">
+          <div class="frame-chrome">
+            <span class="frame-label"><span class="dot-after"></span> After (__AFTER_SURFACE_LABEL__)</span>
+            <span>Proposed v1</span>
+          </div>
+          <div class="ui-canvas" id="after-ui">
+            <!-- SLOT:AFTER_UI
+              Render the updated real UI with matching numbered green pins:
+              <div class="pin-row">
+                <button class="pin pin-fix" data-pin="1" data-note="One clear sentence describing the fix.">1</button>
+                <span class="pin-tag pin-tag-fix">Short fix tag</span>
+              </div>
+            -->
+          </div>
+        </div>
+      </div>
+
+      <div class="pin-inspector" id="pin-inspector">
+        Click any numbered pin on the UI above to inspect the problem or fix.
+      </div>
+
+      <div class="tradeoffs">
+        <div class="strip-card">
+          <h2 class="section-title"><span class="dot-after"></span> Better</h2>
+          <ul class="clean-list">
+            <!-- SLOT:BETTER_ITEMS (max 3 short one-line sentences) -->
+          </ul>
+        </div>
+        <div class="strip-card">
+          <h2 class="section-title"><span class="dot-before"></span> Worse / trade-offs</h2>
+          <ul class="clean-list">
+            <!-- SLOT:WORSE_ITEMS (max 3 short one-line sentences) -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HOW IT WORKS -->
+    <section class="panel" id="panel-how-it-works" role="tabpanel">
+      <div class="sides-grid">
+        <!-- SLOT:HOW_IT_WORKS_CARDS
+          Include one .strip-card per changed side (User, Staff, Backend). Skip untouched sides.
+          <div class="strip-card">
+            <h2 class="section-title">User</h2>
+            <ul class="clean-list"><li>One clear sentence (max 15 words).</li></ul>
+          </div>
+        -->
+      </div>
+    </section>
+
+    <!-- TAB 3: ROLLOUT & PRS -->
+    <section class="panel" id="panel-rollout-prs" role="tabpanel">
+      <div class="pr-stack">
+        <!-- SLOT:PR_CARDS
+          One .pr-card per PR:
+          <div class="pr-card">
+            <div class="pr-head">
+              <span class="pr-num">PR 1</span>
+              <span class="pr-title">Short PR title</span>
+              <span class="badge">repo / env</span>
+            </div>
+            <p class="pr-summary">One clear sentence describing what this PR changes.</p>
+            <ul class="clean-list"><li>Verify step one.</li></ul>
+            <details>
+              <summary>Touched files (2)</summary>
+              <ul class="path-list"><li>path/to/file.ts</li></ul>
+            </details>
+          </div>
+        -->
+      </div>
+
+      <div class="sub-block">
+        <h2 class="section-title">Skipped for v1</h2>
+        <ul class="clean-list">
+          <!-- SLOT:SKIPPED_ITEMS (item + short reason, one sentence each) -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 4: DECISIONS -->
+    <section class="panel" id="panel-decisions" role="tabpanel">
+      <ol class="decision-list">
+        <!-- SLOT:ONE_WAY_DECISIONS
+          <li class="decision-item">
+            <span class="decision-num">1</span>
+            <div>
+              <div class="decision-q">Short question?</div>
+              <div class="decision-rec"><strong>Recommended:</strong> Option A. One clear sentence on the trade-off.</div>
+            </div>
+          </li>
+        -->
+      </ol>
+
+      <div class="sub-block">
+        <h2 class="section-title">Reversible choices already made</h2>
+        <ul class="clean-list">
+          <!-- SLOT:REVERSIBLE_CHOICES (one short sentence each) -->
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+
+      function openTab(tabName) {
+        tabBtns.forEach((btn) => {
+          btn.setAttribute('aria-selected', String(btn.dataset.tab === tabName));
+        });
+        panels.forEach((panel) => {
+          panel.classList.toggle('active', panel.id === 'panel-' + tabName);
+        });
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => openTab(btn.dataset.tab));
+      });
+
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const stageGrid = document.getElementById('stage-grid');
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          stageGrid.dataset.view = mode;
+          modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        });
+      });
+
+      const problemsToggle = document.getElementById('toggle-problems');
+      if (problemsToggle) {
+        problemsToggle.addEventListener('change', () => {
+          stageGrid.classList.toggle('pins-hidden', !problemsToggle.checked);
+        });
+      }
+
+      const inspector = document.getElementById('pin-inspector');
+      const pins = document.querySelectorAll('.pin');
+
+      pins.forEach((pin) => {
+        pin.addEventListener('click', () => {
+          pins.forEach((p) => p.classList.remove('selected'));
+          pin.classList.add('selected');
+          const kind = pin.classList.contains('pin-fix') ? 'Fix' : 'Problem';
+          const num = pin.dataset.pin || pin.textContent.trim();
+          const note = pin.dataset.note || 'No note set.';
+          inspector.textContent = kind + ' ' + num + ': ' + note;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

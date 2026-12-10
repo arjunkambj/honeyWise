@@ -8,8 +8,8 @@ Use this with `SKILL.md` and `references/agent-docs.md` when building or updatin
 my-skill/
 ├── SKILL.md       # Frontmatter + main steps (under 500 lines)
 ├── references/    # Extra docs loaded on demand
-├── scripts/       # Repeatable code or checks
-└── assets/        # Templates or static files
+├── scripts/       # Repeatable code or validators
+└── assets/        # Starter templates or static files
 ```
 
 Always use `/` forward slashes in paths, even on Windows.
@@ -23,41 +23,43 @@ description: What it does and when to use it.
 ---
 ```
 
-- **One clear job, no overlap.** Give each skill a distinct scope that doesn't collide with another skill's rules or triggers.
+- **One clear job, no overlap.** Give each skill a distinct scope that does not collide with another skill's rules or triggers.
 - **Name and folder.** Lowercase letters, numbers, and hyphens only, max 64 chars, matches the folder name. Never use `claude` or `anthropic`.
-- **`description`:** third-person only (never "I can" or "You can"). For auto-triggered skills, name **what** it does plus **when** to use it with clear trigger phrases, because models tend to under-trigger vague descriptions. Keep it short since it loads on every turn.
+- **`description`:** Write in the third person (never "I can" or "You can"). For auto-triggered skills, name **what** it does plus **when** to use it with clear trigger phrases, because models tend to under-trigger passive summaries.
 
 ## Pick who triggers it
 
-- **Model-invoked (default).** Omit `disable-model-invocation`. Use when the agent or another skill should reach it on its own. Works with `/skill-name` too.
-- **Manual-only (`disable-model-invocation: true`).** Zero always-on context cost; fires only when you type `/skill-name`. **Always set this** on skills with real side effects (deploys, DB writes, emails, Slack posts, spending money). Pair with `allowed-tools` when locking down tools. Strip triggers from `description` and make it a one-line human summary.
-- **Background-only (`user-invocable: false`).** Hides from the `/` menu; agent loads it when relevant.
-- **Router skill.** If manual skills pile up past what you can remember, add one manual skill that lists them and when to use each.
+- **Model-invoked (default).** Omit `disable-model-invocation`. Use for helper skills (writing, design, conventions) that should load on their own or work alongside other skills. Still works with `/skill-name`.
+- **Manual-only (`disable-model-invocation: true`).** Zero always-on context cost; fires only when you type `/skill-name`. **Always set this** on skills with real side effects (deploys, DB writes, PR merges, emails, Slack posts, spending money) and on heavy workflows you only want when explicitly asked. Do not lock general writing or design helpers behind it if you want them to compose with other skills.
+- **Background-only (`user-invocable: false`).** Hides from the `/` menu; the agent loads it when relevant.
 
 ## Three-level loading
 
-1. **Frontmatter (`name` + `description`):** always in context (~100 tokens).
-2. **`SKILL.md` body:** loads only when triggered. Keep under 500 lines, shorter if possible.
-3. **`references/`, `scripts/`, `assets/`:** load only when read or run.
+1. **Frontmatter (`name` + `description`):** Always in context (~100 tokens).
+2. **`SKILL.md` body:** Loads only when triggered. Keep under 500 lines.
+3. **`references/`, `scripts/`, `assets/`:** Load only when read or run.
 
-**Keep references one level deep.** Link every reference file straight from `SKILL.md`. Never chain `SKILL.md` into `a.md` into `b.md`, or the agent skips the nested file.
+- **Keep references one level deep.** Link every reference file straight from `SKILL.md`. Never chain `SKILL.md` into `a.md` into `b.md`, or the agent skips the nested file.
+- **Read references before drafting.** Place mandatory `Read references/...` commands right before the step that needs them (or at the top of the workflow). Never tell the agent to read a checklist *after* it already built the preview or draft.
 
-## Match freedom to risk
+## Templates, scripts, and freedom
 
-- **High freedom (short prose).** Use for open judgment work like reviews, writing, or research.
-- **Low freedom (exact commands, checklists, scripts).** Use for fragile or risky work like migrations, deploys, or deletes.
-- **Scripts over prose.** Put repeatable checks, parsing, or transforms in `scripts/` instead of making the model rewrite logic each run.
-- **Build from real runs.** Ground rules in real workflows, real errors, and past gotchas you had to fix. Skip generic advice like "handle errors properly".
+- **High freedom (short prose):** Use for open judgment work like research, architecture, or copy angles.
+- **Low freedom (templates, checklists, scripts):** Use for strict layouts, word limits, migrations, deploys, or deletes.
+- **Templates in `assets/`:** Never ask a model to hand-code complex HTML/CSS shells from scratch every run when consistent design matters. Ship a clean template in `assets/` and have the agent fill in the slots.
+- **Validators in `scripts/`:** Put mechanical checks (word caps, required HTML elements, syntax checks, parsing) in `scripts/` instead of trusting the model to audit itself.
+- **Build from real runs.** Ground rules in real workflows, real failures, and past gotchas. Skip generic advice like "handle errors properly".
 
 ## Test before shipping
 
-- **Trigger test.** Run real prompts that should fire the skill and near-miss prompts that should stay quiet. Fix missed triggers or clashes with other skills.
-- **Run test.** Run real tasks end to end and check that the agent follows every step and hits `Done when`.
-- **Model test.** Test on the models you actually use. Fast models often need clearer steps; stronger models do better with less hand-holding.
+- **Saved eval prompts:** Keep 2 or 3 real prompts with pass/fail checks (e.g., in `evals/test-prompts.md`) so edits can be verified instead of guessed.
+- **Trigger test:** Run prompts that should fire auto-invoked skills and near-miss prompts that should stay quiet.
+- **Run test:** Run real tasks end to end and verify every step, template, and check script works.
+- **Model test:** Test on the models you actually use.
 
-## 8 to 9/10 job bar
+## Pass/fail check
 
-- Valid frontmatter, clean `name`, third-person triggers, and right invocation and safety mode (`disable-model-invocation: true` on side effects).
-- `SKILL.md` stays well under 500 lines; all `references/` link one level deep with `/` paths.
-- Freedom matches risk (short prose for judgment, scripts or exact commands for fragile steps).
+- Valid frontmatter, clean `name`, third-person triggers, and the right invocation mode (`disable-model-invocation: true` on side-effect or heavy manual workflows, omitted on composable helpers).
+- `SKILL.md` stays well under 500 lines; all `references/` link one level deep with `/` paths and are read *before* the step that needs them.
+- Strict formats ship an `assets/` template and/or `scripts/` check.
 - Real trigger, run, and model checks pass with no generic filler.

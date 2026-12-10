@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Ship like Honey
 
-Take an approved plan or task to shipped PRs while the user is away. Go as wide and fast as safely possible (parallel worktrees and up to 20 agents), verify real behavior, split into small PRs, and babysit every PR until cleared. Works on any repo and any model.
+Take an approved plan or task to shipped PRs while the user is away. Parallelize independent slices safely, verify real behavior, split into small PRs, and babysit every PR until cleared. Works on any repo and any model.
 
 ## Modes
 
@@ -27,12 +27,12 @@ Starting this skill gives upfront approval to sign in for local testing, open PR
 
 **Done when.** Latest base is synced, target branch and repo checks are known, and any one-way doors are parked.
 
-## Step 2. Build fast in parallel (up to 20 agents)
+## Step 2. Build fast in parallel
 
 You are the orchestrator. You hold the plan, shared contracts, commits, and final checks; subagents build, test, and review.
 
 1. Split work into independent slices that own separate files. Write shared contracts (types, API shapes, schemas) yourself first so parallel builders never collide.
-2. Go wide: launch independent slices side by side (**up to 20 parallel agents**, using isolated worktrees when parallel edits, builds, or independent PRs would collide), respecting the repo's dev-server and check-lock limits.
+2. Run one builder per genuinely independent slice (typically 2 to 5; scale higher only on large multi-package work), using isolated worktrees when parallel edits, builds, or independent PRs would collide. Respect the repo's dev-server and check-lock limits.
 3. Right-size effort for speed: use fast/medium effort for routine searches, copy, small fixes, and PR checks; save high effort for architecture, contracts, and hard bugs.
 4. Keep waves moving: brief each builder with its goal, files, contract, logged decisions, and `Done when`. Start waiting slices the second their inputs land. Builders leave commits and repo-wide checks to Join.
 5. **Join:** Commit **feature-wise** (one commit per feature so each reads and reverts alone). Read the joined diff across every shared seam and run the repo's full checks once.

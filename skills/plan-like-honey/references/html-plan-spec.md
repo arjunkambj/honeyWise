@@ -1,33 +1,32 @@
 # HTML plan spec
 
-Build one light-mode HTML file with inline CSS and JavaScript. No external scripts, styles, or fonts, and no local server. Show, don't write essays.
+Start from [`assets/plan-template.html`](../assets/plan-template.html). Do not hand-code the HTML shell, tabs, pin toggles, or CSS layout from scratch.
 
-## Look, feel, and text limit
+## How to build the file
 
-- Match the real app's light-mode colors, font, borders, and spacing when touching an existing app.
-- Flat, scannable layout. Avoid nested cards inside cards.
-- **No walls of text.** Zero paragraphs anywhere. Cap every bullet, callout, and table row to one short line (~12 words) in plain spoken English.
-- Cut quotes, backstory, and repeated context. State each fact once.
-- Keep the landing screen scannable in 30 seconds (~200 words max outside the UI mockup).
+1. **Copy `assets/plan-template.html`** to the target HTML path (or update the existing plan file in place on revisions).
+2. **Match app tokens when touching an existing app.** Override the CSS variables in `:root` (`--bg`, `--surface`, `--border`, `--ink`, `--accent`) with the app's real light-mode values. When starting fresh, keep the template's built-in defaults (`Inter`, neutral zinc shades, hairline borders, zero shadows, `py < px`).
+3. **Replace every placeholder token and slot** (`__PLAN_TITLE__`, `__ROOT_PROBLEM__`, and all `<!-- SLOT:... -->` sections). Leave zero external links, fonts, or scripts.
+4. **Run the validator before sharing:**
+   ```bash
+   node <skill-dir>/scripts/check-plan-html.mjs <path/to/plan.html>
+   ```
+   Fix every reported error until it exits `0`.
 
-## Layout (compact header + 4 tabs)
+## Writing rules inside the plan
 
-Put details into top-level tabs so the plan stays one clean screen instead of a long scrolling doc.
+- **Complete, short plain sentences.** Keep every bullet, callout, pin note, and table row to one clear sentence (max 15 words). Never write multi-sentence paragraphs, and never drop subjects or verbs into unreadable fragments.
+- **State each fact once.** Cut backstory, quotes, and repeated context.
+- **Scannable landing screen.** Keep Tab 1 text outside the UI mockups under 200 words total.
 
-- **Header bar.** One-line title and goal, one-line root problem, honest score badge (`8/10` or `9/10`, only note what stops 10 on a `9`), and open-decisions count badge.
-- **Tab 1: Before & After (default view).**
-  - **Render real UI, never a numbered text list.** Mock the actual surface people touch (app screen, staff page, chat thread, Slack message, form, or modal) with a **Before / After** toggle (or side-by-side view).
-  - **Call out problems right on the UI.** On **Before**, place numbered red problem pins (`1`, `2`, `3`) directly on each broken element with a short inline tag naming the problem (e.g. `Refuses "$15" or "?"`). On **After**, place matching green fix pins on the same spots. Add a **Problems** toggle (on by default); clicking a pin shows its one-line note.
-  - **Pure backend fallback (only when zero humans see any screen, chat, CLI, or alert).** Draw a visual node-and-arrow flow diagram with red problem badges on broken nodes in Before and green fix badges in After. Still never a text list.
-  - **Trade-off strip.** Compact `Better` vs `Worse` side by side underneath (max 3 one-liners each).
-- **Tab 2: How it works.** Compact blocks or table for the sides that change (**User**, **Staff**, **Backend**). Skip untouched sides. One short line per point, plus how it compares to existing flows when relevant.
-- **Tab 3: Rollout & PRs.** One compact card per PR (PR number, target repo/env tag, one-line change, short verify list, and file paths tucked inside `<details>`). Add a compact **Skipped for v1** list (item + short reason, one line each).
-- **Tab 4: Decisions.** Numbered list (`1.`, `2.`, `3.`) of one-way choices only, each with a bold recommended pick and one-line trade-off. List reversible choices already made in one short bullet list.
+## Filling each tab
 
-## Check before sharing
-
-- Zero external links or script errors.
-- Before and After renders real UI (or a visual node diagram for pure backend) with problem callouts pinned to the broken spots.
-- Zero paragraphs anywhere; every bullet, pin, and row is one short line.
-- Every tab, Before/After toggle, Problems toggle, and `<details>` works at desktop width with no clipped or overlapping text.
-- Updated in place on revisions (no duplicate plan files).
+- **Header bar:** One-line title, one-line root problem, scope tag (e.g., `v1 scope`), and open-decisions count badge.
+- **Tab 1: Before & After (default view):**
+  - **Render real UI inside `#before-ui` and `#after-ui`, never a text list.** Mock the actual screen, modal, form, Slack message, CLI block, or chat thread people touch.
+  - **Pin problems directly on the UI.** On Before, place numbered red problem pins (`class="pin pin-problem"` with `data-pin="1"` and `data-note="..."`) right on each broken element, plus a short inline `.pin-tag` (e.g., `Rejects "$15"`). On After, place matching numbered green fix pins (`class="pin pin-fix"`) on the same spots.
+  - **Pure backend changes (only when zero humans see any screen, chat, CLI, or alert):** Draw a clean visual node-and-arrow diagram using HTML boxes or inline `<svg>` inside `#before-ui` and `#after-ui`, with red `.pin-problem` badges on broken nodes and green `.pin-fix` badges on fixed nodes. Still never a bullet list.
+  - **Trade-off strip:** Fill `Better` and `Worse` underneath with at most 3 short one-liners each.
+- **Tab 2: How it works:** Fill only the sides that change (**User**, **Staff**, **Backend**). Delete untouched side cards. One short sentence per bullet.
+- **Tab 3: Rollout & PRs:** One compact PR card per PR (PR number, target repo/env badge, one-line summary, short verify checklist, and touched file paths inside `<details>`). Fill **Skipped for v1** with item + short reason (one line each).
+- **Tab 4: Decisions:** Numbered list (`1.`, `2.`, `3.`) of one-way choices only, each with a bold **Recommended** pick and one-line trade-off. List reversible choices already made in the compact list below.
